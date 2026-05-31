@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quà 1/6 cho Tienn yeuu</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#000;
+    color:#ff69b4;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    padding:30px;
+}
+
+.gift{
+    font-size:120px;
+    cursor:pointer;
+    margin-top:80px;
+}
+
+.hidden{
+    display:none;
+}
+
+.msg{
+    font-size:26px;
+    margin:20px auto;
+    max-width:700px;
+}
+
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+.btn{
+    background:#ff69b4;
+    color:black;
+    border:none;
+    padding:12px 24px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.note{
+    opacity:0.8;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎁 Quà Quốc Tế Thiếu Nhi 🎁</h1>
+
+<div id="gift" class="gift">🎁</div>
+
+<div id="content" class="hidden">
+
+<h2>💖 Gửi Tienn yeuu 💖</h2>
+
+<div class="msg">
+🌸 Chúc bé có một ngày Quốc Tế Thiếu Nhi dui dẻ ạ 🌸
+</div>
+
+<div class="msg">
+🧸 Mau ăn chóng lớn và ngoan ngoãn 🧸
+</div>
+
+<div class="msg">
+💗 Cảm ơn bé vì đã xuất hiện nha 💗
+</div>
+
+<div class="note">
+📸 Ảnh của bé sẽ được thêm sau...
+</div>
+
+<br>
+
+<button class="btn"
+onclick="alert('Chúc Tienn yeuu có một ngày 1/6 thật vui vẻ 💖')">
+✨ Bất ngờ cuối cùng ✨
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const gift = document.getElementById("gift");
+
+gift.onclick = function(){
+
+    gift.style.display="none";
+
+    document
+    .getElementById("content")
+    .classList
+    .remove("hidden");
+
+    setInterval(()=>{
+
+        let heart=document.createElement("div");
+
+        heart.className="heart";
+
+        heart.innerHTML="💖";
+
+        heart.style.left=Math.random()*100+"vw";
+
+        heart.style.animationDuration=
+        (3+Math.random()*3)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+
+    },250);
+
+}
+
+</script>
+
+</body>
+</html>
